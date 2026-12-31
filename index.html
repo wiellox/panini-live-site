@@ -9,6 +9,8 @@
   <meta property="og:description" content="Track money in and out, set budgets, manage cards and loans, check your estimated credit score, and ask Panini AI. We need beta testers." />
   <meta property="og:image" content="assets/feature.webp" />
   <meta name="theme-color" content="#07051a" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://panini-live-3onrnr.freebuff.site; base-uri 'self'; form-action 'self'" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -330,8 +332,8 @@
         </div>
       </div>
       <div class="footer-links">
-        <a href="https://www.tiktok.com/@panini.app" target="_blank" rel="noopener">TikTok @panini.app</a>
-        <a href="https://www.instagram.com/panini.app" target="_blank" rel="noopener">Instagram @panini.app</a>
+        <a href="https://www.tiktok.com/@panini.app" target="_blank" rel="noopener noreferrer">TikTok @panini.app</a>
+        <a href="https://www.instagram.com/panini.app" target="_blank" rel="noopener noreferrer">Instagram @panini.app</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
       <p class="copyright">© 2026 Panini Adviser · Built for employees, business owners and students.</p>
@@ -373,18 +375,19 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email })
         });
-        const data = await res.json();
-        if (data.ok) {
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (res.ok && data && data.ok) {
           status.textContent = data.message;
           status.classList.add('ok');
           emailInput.value = '';
           loadCount();
         } else {
-          status.textContent = 'Something went wrong. Please try again.';
+          status.textContent = (data && data.message) || 'Something went wrong. Please try again in a moment.';
           status.classList.add('err');
         }
       } catch (err) {
-        status.textContent = 'Network error. Please try again.';
+        status.textContent = 'We could not reach the server. Please try again in a moment.';
         status.classList.add('err');
       } finally {
         btn.disabled = false;
