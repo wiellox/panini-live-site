@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panini Adviser — Your money, finally clear.</title>
+  <meta name="description" content="Panini Adviser reads your bank and e-wallet alerts, tracks budgets, cards, loans and savings, estimates your credit score, and answers your money questions with Panini AI. Apply to become a beta tester." />
+  <meta property="og:title" content="Panini Adviser — Your money, finally clear." />
+  <meta property="og:description" content="Track money in and out, set budgets, manage cards and loans, check your estimated credit score, and ask Panini AI. We need beta testers." />
+  <meta property="og:image" content="assets/feature.webp" />
+  <meta name="theme-color" content="#07051a" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula nebula-1" aria-hidden="true"></div>
+  <div class="nebula nebula-2" aria-hidden="true"></div>
+  <div class="nebula nebula-3" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="Panini Adviser icon" />
+        <span>Panini <strong>Adviser</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#beta">Become a tester</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="badge"><span class="dot"></span> BETA TESTERS WANTED</div>
+        <h1>Your money,<br /><span class="glow">finally clear.</span></h1>
+        <p class="lead">Panini Adviser reads your bank and e-wallet alerts, tracks budgets, cards, loans and savings, estimates your credit score, and answers your money questions with Panini AI.</p>
+        <p class="lead-small">Built for employees, business owners and students in the Philippines.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#beta">Apply as Beta Tester</a>
+          <a class="btn btn-ghost" href="#features">See all features</a>
+        </div>
+        <ul class="chips" aria-label="Highlights">
+          <li>Money in &amp; out</li>
+          <li>Budgets</li>
+          <li>Credit score</li>
+          <li>Panini AI</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone phone-back">
+          <img src="assets/02-credit-score.webp" alt="Credit score screen" loading="lazy" />
+        </div>
+        <div class="phone phone-front">
+          <img src="assets/01-finance.webp" alt="Panini Adviser finance dashboard" loading="eager" />
+        </div>
+        <img class="hero-mascot" src="assets/panini.webp" alt="Panini the space cat" />
+      </div>
+    </section>
+
+    <section class="section beta" id="beta">
+      <div class="section-head">
+        <span class="eyebrow">THE BETA MISSION</span>
+        <h2>We need <span class="glow">beta testers.</span></h2>
+        <p>Panini Adviser v1.0.0 is ready. Before we release it to everyone, we need real testers on real Android phones. We especially need help testing money alerts from Philippine banks and e-wallets, quick tap-to-categorize, and the Panini AI sidekick.</p>
+      </div>
+
+      <div class="beta-grid">
+        <div class="beta-list card">
+          <h3>What you get</h3>
+          <ul class="tick">
+            <li>Early access to the v1.0.0 beta build.</li>
+            <li>A direct line to the developer for feedback.</li>
+            <li>A real hand in shaping the final release.</li>
+            <li>Free to join.</li>
+          </ul>
+        </div>
+        <div class="beta-list card">
+          <h3>What we ask</h3>
+          <ul class="tick cyan">
+            <li>An Android phone (Android 7.0 or newer).</li>
+            <li>Turn on notification access so Panini can read money alerts.</li>
+            <li>Try the main features for a few days.</li>
+            <li>Tell us what works and what breaks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="apply-card card">
+        <div class="apply-copy">
+          <h3>Apply as a tester</h3>
+          <p>Enter your email. We will reach out when a beta slot opens.</p>
+        </div>
+        <form id="apply-form" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@domain.com" required autocomplete="email" />
+          <button type="submit" id="submit-btn">Apply Now</button>
+        </form>
+        <div id="status" class="status" aria-live="polite"></div>
+        <div class="apply-meta">
+          <span>Testers so far: <strong id="count">-</strong></span>
+          <span class="tiny">We only use your email to contact you about the beta. No spam.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="eyebrow">ALL FEATURES</span>
+        <h2>Everything in <span class="glow">one app.</span></h2>
+        <p>From the first money alert to a clear plan for your next move.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature card">
+          <div class="icon">🔔</div>
+          <h3>Money in &amp; money out from alerts</h3>
+          <p>Panini reads money notifications from Philippine banks and e-wallets and saves them on your phone for review.</p>
+          <ul>
+            <li>Money in and money out in one place.</li>
+            <li>Move a notification to Income or Expenses with a tap.</li>
+            <li>Card and loan payments stay together.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">👆</div>
+          <h3>Tap to categorize</h3>
+          <p>No typing for every entry. When a new money alert arrives, a quick alert lets you pick a category.</p>
+          <ul>
+            <li>Tap a category on the alert.</li>
+            <li>The entry is saved with that category.</li>
+            <li>See it in your Finance list right away.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">📊</div>
+          <h3>Budgeting</h3>
+          <p>Set a budget that fits your pay cycle and see where your money goes.</p>
+          <ul>
+            <li>Monthly or bi-monthly budgets.</li>
+            <li>Compare budget and spending in a stacked bar.</li>
+            <li>Check spending trends by month or year.</li>
+            <li>Allocate income and expenses to a budget month.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">💳</div>
+          <h3>Credit cards &amp; loans</h3>
+          <p>Keep your limits, balances and loan details in one view.</p>
+          <ul>
+            <li>Record credit cards, limits and credit used.</li>
+            <li>Record loans with flat interest rate, total interest and remaining balance.</li>
+            <li>Link debts to a loan and see the linked balance.</li>
+            <li>See linked Shopee SLoan loans and their interest values.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">🧭</div>
+          <h3>Financial planning</h3>
+          <p>Plan how to pay down debt and build your savings.</p>
+          <ul>
+            <li>Debt Management for current debts and collection-agency debts.</li>
+            <li>Payment Planner with minimum and full payment plans.</li>
+            <li>Debt Payoff Projection based on your free money.</li>
+            <li>Savings and emergency goals.</li>
+            <li>Clear warnings when free money is less than the minimum debt payments.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">🛰️</div>
+          <h3>Credit score</h3>
+          <p>Panini AI analyzes your Finance, Budgeting and Financial Planning data.</p>
+          <ul>
+            <li>Score band, Credit Behavior Score and Financial Health Score.</li>
+            <li>Summary, findings and tips.</li>
+            <li>Warning when your data changed since the last analysis.</li>
+            <li>Educational estimate only. Not an official CIBI or VantageScore score.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">💎</div>
+          <h3>Deals</h3>
+          <p>Marketing messages stay out of your money records.</p>
+          <ul>
+            <li>Marketing notifications go to Deals, not to Finance.</li>
+            <li>Tag deals as Important, Not Important or Remove.</li>
+            <li>Only delivery, shopping, mobile network, bank and e-wallet apps can send deals.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">🤖</div>
+          <h3>Panini AI sidekick</h3>
+          <p>Ask questions about your own records. Panini answers only from data stored in the app.</p>
+          <ul>
+            <li>Ask about your spending, budgets, debts and goals.</li>
+            <li>Built-in free key is available.</li>
+            <li>You can also add your own key in Settings.</li>
+          </ul>
+        </article>
+
+        <article class="feature card">
+          <div class="icon">🛡️</div>
+          <h3>Privacy &amp; control</h3>
+          <p>Your records and settings stay on your phone.</p>
+          <ul>
+            <li>No account needed. No analytics.</li>
+            <li>Notification access can be turned off in Android settings at any time.</li>
+            <li>Data is sent to an AI service only when you use the AI features.</li>
+            <li>The free version can show ads. Panini Pro removes ads.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="extras card">
+        <h3>More built in</h3>
+        <div class="extras-grid">
+          <span>📝 Save to Notes (CSV)</span>
+          <span>📄 PDF export</span>
+          <span>⏰ Due-date reminders</span>
+          <span>🌌 Galactic dark &amp; light theme</span>
+          <span>💬 In-app feedback form</span>
+          <span>🚀 Fitness &amp; Medicines modules coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="section-head">
+        <span class="eyebrow">A LOOK INSIDE</span>
+        <h2>See Panini <span class="glow">in orbit.</span></h2>
+        <p>Screens from Panini Adviser v1.0.0 with demo data.</p>
+      </div>
+
+      <div class="banner card">
+        <img src="assets/feature.webp" alt="Panini Adviser: Money in, money out, budgets, credit score and an AI sidekick" loading="lazy" />
+      </div>
+
+      <div class="screens-grid">
+        <figure class="shot">
+          <img src="assets/01-finance.webp" alt="Finance dashboard with money in, money out, analysis and cash flow" loading="lazy" />
+          <figcaption>Finance dashboard</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/02-credit-score.webp" alt="Credit score analysis" loading="lazy" />
+          <figcaption>Credit score analysis</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/03-loans.webp" alt="Credit cards and loans" loading="lazy" />
+          <figcaption>Credit cards &amp; loans</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/04-budgeting.webp" alt="Budgeting screen" loading="lazy" />
+          <figcaption>Budgeting</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/05-financial-planning.webp" alt="Financial planning screen" loading="lazy" />
+          <figcaption>Financial planning</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/06-debt-management.webp" alt="Debt management screen" loading="lazy" />
+          <figcaption>Debt management</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="eyebrow">GOOD TO KNOW</span>
+        <h2>Questions, <span class="glow">answered.</span></h2>
+      </div>
+      <div class="faq-list">
+        <details class="card">
+          <summary>Is Panini Adviser free?</summary>
+          <p>Yes. The free version can show ads. Panini Pro removes ads. Joining the beta is free.</p>
+        </details>
+        <details class="card">
+          <summary>Where is my data kept?</summary>
+          <p>Your records and settings stay on your phone. No account is needed. No analytics. Data is sent to an AI service only when you use the AI features.</p>
+        </details>
+        <details class="card">
+          <summary>What will you do with my email?</summary>
+          <p>We use it only to contact you about the beta test. We do not sell it or share it.</p>
+        </details>
+        <details class="card">
+          <summary>What phones can test the app?</summary>
+          <p>Android phones running Android 7.0 (Nougat) or newer.</p>
+        </details>
+        <details class="card">
+          <summary>Does it work with my bank or e-wallet?</summary>
+          <p>Panini reads money notifications from Philippine banks and e-wallets. Beta testers help us check real alerts from more apps. If your bank or e-wallet does not work yet, tell us in your feedback.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="cta card">
+        <img src="assets/panini.webp" alt="Panini the space cat" />
+        <div>
+          <span class="eyebrow">PANINI ADVISER v1.0.0</span>
+          <h2>Ready to test the <span class="glow">future of your money?</span></h2>
+          <p>Apply now. We will email you when a beta slot opens.</p>
+          <a class="btn btn-primary" href="#beta">Apply as Beta Tester</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.png" alt="" />
+        <div>
+          <strong>Panini Adviser</strong>
+          <span>Your money, finally clear.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.tiktok.com/@panini.app" target="_blank" rel="noopener">TikTok @panini.app</a>
+        <a href="https://www.instagram.com/panini.app" target="_blank" rel="noopener">Instagram @panini.app</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <p class="copyright">© 2026 Panini Adviser · Built for employees, business owners and students.</p>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = 'https://panini-live-3onrnr.freebuff.site';
+    const form = document.getElementById('apply-form');
+    const emailInput = document.getElementById('email');
+    const status = document.getElementById('status');
+    const btn = document.getElementById('submit-btn');
+    const countEl = document.getElementById('count');
+
+    async function loadCount() {
+      try {
+        const res = await fetch(API_BASE + '/api/count');
+        const data = await res.json();
+        if (data.ok) countEl.textContent = data.count;
+      } catch (e) { /* ignore */ }
+    }
+    loadCount();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.className = 'status';
+      const email = emailInput.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        status.classList.add('err');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(API_BASE + '/api/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          status.textContent = data.message;
+          status.classList.add('ok');
+          emailInput.value = '';
+          loadCount();
+        } else {
+          status.textContent = 'Something went wrong. Please try again.';
+          status.classList.add('err');
+        }
+      } catch (err) {
+        status.textContent = 'Network error. Please try again.';
+        status.classList.add('err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Apply Now';
+      }
+    });
+
+    // Animated starfield
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = [];
+      const n = Math.min(260, Math.floor((canvas.width * canvas.height) / 7000));
+      for (let i = 0; i < n; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5 + 0.2,
+          a: Math.random(),
+          s: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1)
+        });
+      }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const st of stars) {
+        st.a += st.s;
+        if (st.a > 1) { st.a = 1; st.s = -st.s; }
+        if (st.a < 0.08) { st.a = 0.08; st.s = -st.s; }
+        ctx.globalAlpha = st.a;
+        ctx.fillStyle = st.r > 1.15 ? '#bfe9ff' : '#ffffff';
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    resize();
+    tick();
+    window.addEventListener('resize', resize);
+  </script>
+</body>
+</html>
