@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/feature.webp" />
   <meta name="theme-color" content="#07051a" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://panini-live-3onrnr.freebuff.site; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://vfzhmapywtxgcshhjtgz.supabase.co; base-uri 'self'; form-action 'self'" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -341,7 +341,13 @@
   </footer>
 
   <script>
-    const API_BASE = 'https://panini-live-3onrnr.freebuff.site';
+    const SUPABASE_URL = 'https://vfzhmapywtxgcshhjtgz.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmemhtYXB5d3R4Z2NzaGhqdGd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MjE1MzQsImV4cCI6MjExNDA5NzUzNH0.UzPp3XnKp0Wnl9mZWInH-D7kPlzkwBdZlHXYJpegaVY';
+    const RPC_HEADERS = {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+    };
     const form = document.getElementById('apply-form');
     const emailInput = document.getElementById('email');
     const status = document.getElementById('status');
@@ -350,9 +356,13 @@
 
     async function loadCount() {
       try {
-        const res = await fetch(API_BASE + '/api/count');
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/beta_tester_count', {
+          method: 'POST',
+          headers: RPC_HEADERS,
+          body: '{}'
+        });
         const data = await res.json();
-        if (data.ok) countEl.textContent = data.count;
+        if (typeof data === 'number') countEl.textContent = data;
       } catch (e) { /* ignore */ }
     }
     loadCount();
@@ -370,20 +380,26 @@
       btn.disabled = true;
       btn.textContent = 'Sending...';
       try {
-        const res = await fetch(API_BASE + '/api/apply', {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/beta_tester_apply', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email })
+          headers: RPC_HEADERS,
+          body: JSON.stringify({ p_email: email })
         });
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
-        if (res.ok && data && data.ok) {
-          status.textContent = data.message;
+        if (res.ok && data && data.ok === true) {
+          status.textContent = data.duplicate ? 'You are already on the tester list.' : 'You are on the tester list.';
           status.classList.add('ok');
           emailInput.value = '';
           loadCount();
+        } else if (data && data.error === 'rate_limited') {
+          status.textContent = 'Too many requests. Please try again later.';
+          status.classList.add('err');
+        } else if (data && data.error === 'invalid_email') {
+          status.textContent = 'Please enter a valid email address.';
+          status.classList.add('err');
         } else {
-          status.textContent = (data && data.message) || 'Something went wrong. Please try again in a moment.';
+          status.textContent = 'We could not save your email right now. Please try again in a moment.';
           status.classList.add('err');
         }
       } catch (err) {
