@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback — Panini Adviser</title>
+  <meta name="description" content="Send feedback about Panini Adviser. Your answers go directly to the developer." />
+  <meta name="theme-color" content="#07051a" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://vfzhmapywtxgcshhjtgz.supabase.co; base-uri 'self'; form-action 'self'" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .fb-wrap { max-width: 760px; margin: 0 auto; padding: 40px 18px 16px; }
+    .fb-card { padding: 26px 24px; display: grid; gap: 14px; }
+    .fb-card h3 { margin: 6px 0 0; color: var(--accent-2); }
+    .fb-card p.fb-q { margin: 0; color: var(--fg); font-size: 15px; }
+    .fb-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fb-btn {
+      background: rgba(156, 140, 255, 0.10);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transform: none;
+    }
+    .fb-btn:hover { transform: none; filter: none; border-color: var(--accent-2); }
+    .fb-btn.on { background: rgba(111, 227, 255, 0.18); border-color: var(--accent-2); color: var(--fg); }
+    .fb-card textarea, .fb-card input[type="email"] {
+      width: 100%;
+      background: rgba(7, 5, 26, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--fg);
+      font: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+    .fb-card textarea { min-height: 84px; resize: vertical; }
+    .fb-card input[type="email"]:focus, .fb-card textarea:focus { outline: none; border-color: var(--accent-2); }
+    .fb-hidden { display: none; }
+    footer { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon.png" alt="Panini Adviser icon" />
+        <span>Panini <strong>Adviser</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="./#video">Video</a>
+        <a href="./#features">Features</a>
+        <a href="./#screens">Screens</a>
+        <a href="./#faq">FAQ</a>
+        <a class="nav-cta" href="./#beta">Become a tester</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fb-wrap">
+    <div class="section-head">
+      <span class="eyebrow">FEEDBACK</span>
+      <h1>Tell us how <span class="glow">Panini works for you.</span></h1>
+      <p>Your answers go directly to the developer. Only your overall satisfaction is required.</p>
+    </div>
+
+    <form id="fb-form" class="fb-card card" novalidate>
+      <h3>1. Overall Experience</h3>
+      <p class="fb-q">How satisfied are you with the app overall? (Required)</p>
+      <div class="fb-opts" id="overall" role="radiogroup" aria-label="Overall satisfaction">
+        <button type="button" class="fb-btn" data-v="1">1 – Very Dissatisfied</button>
+        <button type="button" class="fb-btn" data-v="2">2 – Dissatisfied</button>
+        <button type="button" class="fb-btn" data-v="3">3 – Neutral</button>
+        <button type="button" class="fb-btn" data-v="4">4 – Satisfied</button>
+        <button type="button" class="fb-btn" data-v="5">5 – Very Satisfied</button>
+      </div>
+      <p class="fb-q">How likely are you to recommend this app to a friend or colleague? (0 = Not at all likely, 10 = Extremely likely)</p>
+      <div class="fb-opts" id="recommend" role="radiogroup" aria-label="Recommend score">
+        <button type="button" class="fb-btn" data-v="0">0</button>
+        <button type="button" class="fb-btn" data-v="1">1</button>
+        <button type="button" class="fb-btn" data-v="2">2</button>
+        <button type="button" class="fb-btn" data-v="3">3</button>
+        <button type="button" class="fb-btn" data-v="4">4</button>
+        <button type="button" class="fb-btn" data-v="5">5</button>
+        <button type="button" class="fb-btn" data-v="6">6</button>
+        <button type="button" class="fb-btn" data-v="7">7</button>
+        <button type="button" class="fb-btn" data-v="8">8</button>
+        <button type="button" class="fb-btn" data-v="9">9</button>
+        <button type="button" class="fb-btn" data-v="10">10</button>
+      </div>
+
+      <h3>2. Specific Areas</h3>
+      <p class="fb-q">What type of feedback are you sharing today? (Select all that apply)</p>
+      <div class="fb-opts" id="types">
+        <button type="button" class="fb-btn" data-v="Bug report / Technical issue">Bug report / Technical issue</button>
+        <button type="button" class="fb-btn" data-v="Feature request">Feature request</button>
+        <button type="button" class="fb-btn" data-v="Design / User interface">Design / User interface</button>
+        <button type="button" class="fb-btn" data-v="Performance / Speed">Performance / Speed</button>
+        <button type="button" class="fb-btn" data-v="General praise or suggestion">General praise or suggestion</button>
+      </div>
+      <p class="fb-q">Please rate the following aspects of the app:</p>
+      <div id="ratings">
+        <p class="fb-q" style="font-weight:600;margin:8px 0 6px;">Ease of use / Navigation</p>
+        <div class="fb-opts" data-key="ease">
+          <button type="button" class="fb-btn" data-v="Poor">Poor</button>
+          <button type="button" class="fb-btn" data-v="Fair">Fair</button>
+          <button type="button" class="fb-btn" data-v="Good">Good</button>
+          <button type="button" class="fb-btn" data-v="Excellent">Excellent</button>
+        </div>
+        <p class="fb-q" style="font-weight:600;margin:12px 0 6px;">Speed and reliability</p>
+        <div class="fb-opts" data-key="speed">
+          <button type="button" class="fb-btn" data-v="Poor">Poor</button>
+          <button type="button" class="fb-btn" data-v="Fair">Fair</button>
+          <button type="button" class="fb-btn" data-v="Good">Good</button>
+          <button type="button" class="fb-btn" data-v="Excellent">Excellent</button>
+        </div>
+        <p class="fb-q" style="font-weight:600;margin:12px 0 6px;">Design and visual appeal</p>
+        <div class="fb-opts" data-key="design">
+          <button type="button" class="fb-btn" data-v="Poor">Poor</button>
+          <button type="button" class="fb-btn" data-v="Fair">Fair</button>
+          <button type="button" class="fb-btn" data-v="Good">Good</button>
+          <button type="button" class="fb-btn" data-v="Excellent">Excellent</button>
+        </div>
+        <p class="fb-q" style="font-weight:600;margin:12px 0 6px;">Feature usefulness</p>
+        <div class="fb-opts" data-key="features">
+          <button type="button" class="fb-btn" data-v="Poor">Poor</button>
+          <button type="button" class="fb-btn" data-v="Fair">Fair</button>
+          <button type="button" class="fb-btn" data-v="Good">Good</button>
+          <button type="button" class="fb-btn" data-v="Excellent">Excellent</button>
+        </div>
+      </div>
+
+      <h3>3. Open-Ended Feedback</h3>
+      <label class="fb-q" for="like">What do you like most about the app? (Optional)</label>
+      <textarea id="like" maxlength="4000"></textarea>
+      <label class="fb-q" for="improve">What is one thing we could improve, or what feature would you like to see next? (Optional)</label>
+      <textarea id="improve" maxlength="4000"></textarea>
+      <label class="fb-q" for="bug">If you experienced a bug, please briefly describe what happened (and what device you are using): (Optional)</label>
+      <textarea id="bug" maxlength="4000"></textarea>
+
+      <h3>4. Follow-Up (Optional)</h3>
+      <p class="fb-q">May we contact you if we have questions about your feedback?</p>
+      <div class="fb-opts" id="contact">
+        <button type="button" class="fb-btn" data-v="yes">Yes — Email</button>
+        <button type="button" class="fb-btn" data-v="no">No, thanks.</button>
+      </div>
+      <input type="email" id="email" class="fb-hidden" placeholder="you@domain.com" autocomplete="email" aria-label="Email address" />
+
+      <button type="submit" id="submit-btn">Submit Feedback</button>
+      <div id="status" class="status" aria-live="polite"></div>
+      <p class="copyright">Your answers are saved in the developer's Supabase database. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.png" alt="" />
+        <div>
+          <strong>Panini Adviser</strong>
+          <span>Your money, finally clear.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="feedback">Feedback</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <p class="copyright">© 2026 Panini Adviser · Built for employees, business owners and students.</p>
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://vfzhmapywtxgcshhjtgz.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmemhtYXB5d3R4Z2NzaGhqdGd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MjE1MzQsImV4cCI6MjExNDA5NzUzNH0.UzPp3XnKp0Wnl9mZWInH-D7kPlzkwBdZlHXYJpegaVY';
+    const form = document.getElementById('fb-form');
+    const status = document.getElementById('status');
+    const btn = document.getElementById('submit-btn');
+    const emailInput = document.getElementById('email');
+    let overall = null;
+    let recommend = null;
+    let contact = null;
+    const ratings = {};
+
+    function wireSingle(id, setter) {
+      const box = document.getElementById(id);
+      box.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        box.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        setter(Number(b.dataset.v));
+      });
+    }
+    wireSingle('overall', (v) => { overall = v; });
+    wireSingle('recommend', (v) => { recommend = v; });
+
+    document.getElementById('types').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      b.classList.toggle('on');
+    });
+
+    document.getElementById('ratings').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const row = b.parentElement;
+      row.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      ratings[row.dataset.key] = b.dataset.v;
+    });
+
+    document.getElementById('contact').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      document.querySelectorAll('#contact button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      contact = b.dataset.v === 'yes';
+      emailInput.classList.toggle('fb-hidden', !contact);
+    });
+
+    function setStatus(text, kind) {
+      status.textContent = text;
+      status.className = 'status' + (kind ? ' ' + kind : '');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!overall) {
+        setStatus('Please choose your overall satisfaction.', 'err');
+        return;
+      }
+      const email = emailInput.value.trim();
+      if (contact && email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus('Please enter a valid email address.', 'err');
+        return;
+      }
+      const types = Array.from(document.querySelectorAll('#types button.on')).map((b) => b.dataset.v);
+      const feedback = {
+        source: 'website',
+        overallSatisfaction: overall,
+        recommend: recommend,
+        feedbackTypes: types,
+        ratings: ratings,
+        likeMost: document.getElementById('like').value.trim(),
+        improvement: document.getElementById('improve').value.trim(),
+        bugReport: document.getElementById('bug').value.trim(),
+        contactOk: contact === true,
+        contactEmail: contact === true ? email : ''
+      };
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      setStatus('Sending...', '');
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/submit_feedback', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({ p_feedback: feedback })
+        });
+        let data = null;
+        try { data = await res.json(); } catch (err) { data = null; }
+        if (res.ok && data && data.ok === true) {
+          setStatus('Thank you. Your feedback was sent.', 'ok');
+          form.reset();
+          overall = null; recommend = null; contact = null;
+          Object.keys(ratings).forEach((k) => delete ratings[k]);
+          document.querySelectorAll('#fb-form .fb-btn.on').forEach((x) => x.classList.remove('on'));
+          emailInput.classList.add('fb-hidden');
+        } else if (data && data.error === 'rate_limited') {
+          setStatus('Too many requests. Please try again later.', 'err');
+        } else if (data && data.error === 'invalid_email') {
+          setStatus('Please enter a valid email address.', 'err');
+        } else if (data && data.error === 'too_large') {
+          setStatus('Your feedback is too long. Please shorten it.', 'err');
+        } else {
+          setStatus('We could not save your feedback right now. Please try again in a moment.', 'err');
+        }
+      } catch (err) {
+        setStatus('We could not reach the server. Please try again in a moment.', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Feedback';
+      }
+    });
+  </script>
+</body>
+</html>

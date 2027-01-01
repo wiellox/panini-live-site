@@ -36,7 +36,7 @@
     <p>The app data sent to the AI service can include amounts, categories, notes, debts, budgets, goals and card balances. The AI service provider processes this data under its own privacy policy. The developer does not keep a copy of your finance records on a server. Do not use the AI features if you do not want this data sent to the AI service.</p>
 
     <h2>4. Feedback</h2>
-    <p>If you submit feedback, the app sends the feedback text, the selected feedback types, an optional contact email, and any screenshots you attach to a feedback relay. The relay adds the feedback to a Google Sheet used by the developer. Do not include information in feedback that you do not want the developer to receive.</p>
+    <p>If you submit feedback in the app or on the panini.live feedback page, the feedback text, your ratings, the selected feedback types, an optional contact email, and any screenshots you attach are sent to a Supabase database used by the developer. Do not include information in feedback that you do not want the developer to receive.</p>
 
     <h2>5. Ads and purchases</h2>
     <p>The free version can show ads from Google AdMob. AdMob can use your device advertising ID to show ads. You can buy Panini Pro or remove ads with Google Play Billing. Google Play processes the payment. The developer does not receive your card details.</p>
@@ -47,7 +47,7 @@
     <ul>
       <li>AI provider (Google Gemini by default, or the provider you choose) for AI answers and Credit Score analysis.</li>
       <li>Supabase relay for the built-in AI key.</li>
-      <li>Google Sheets and the feedback relay for submitted feedback.</li>
+      <li>Supabase database for feedback submitted in the app or on the panini.live feedback page.</li>
       <li>Google AdMob for ads in the free version.</li>
       <li>Google Play Billing for purchases.</li>
       <li>Android share window and the app you pick for Save to Notes (CSV) and PDF export.</li>
