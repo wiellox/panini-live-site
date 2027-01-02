@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panini Adviser — Tester Mailer</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #07051a; color: #e9e6ff; }
+  header { padding: 18px 24px; border-bottom: 1px solid #2a2650; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 18px; margin: 0; }
+  .sub { color: #9a95c4; font-size: 13px; }
+  main { padding: 20px 24px; max-width: 1000px; margin: 0 auto; }
+  .card { background: #100d2e; border: 1px solid #2a2650; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  label { font-size: 13px; color: #c4bfe8; display: flex; align-items: center; gap: 6px; }
+  select, input[type=password] { background: #07051a; color: #e9e6ff; border: 1px solid #3a3566; border-radius: 8px; padding: 8px 10px; font: inherit; }
+  button { background: #6c5cff; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.secondary { background: #2a2650; }
+  button.danger { background: #c93a4a; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #221f45; word-break: break-all; }
+  th { color: #9a95c4; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #2a2650; }
+  .pill.new { background: #3b2f00; color: #ffd76a; }
+  .pill.invited { background: #123a2a; color: #7df0b8; }
+  .pill.testing { background: #1a2f5a; color: #8fc2ff; }
+  .pill.rejected { background: #4a1a22; color: #ff9aa5; }
+  #status { font-size: 13px; color: #9a95c4; min-height: 18px; }
+  #log { font-family: ui-monospace, Consolas, monospace; font-size: 12px; white-space: pre-wrap; max-height: 240px; overflow: auto; background: #07051a; border: 1px solid #2a2650; border-radius: 8px; padding: 10px; display: none; }
+  .warn { color: #ffd76a; }
+  .ok { color: #7df0b8; }
+  .err { color: #ff9aa5; }
+  .meta { font-size: 13px; color: #9a95c4; line-height: 1.7; }
+  .meta code { color: #c4bfe8; word-break: break-all; }
+  .hidden { display: none !important; }
+  .login { max-width: 380px; margin: 60px auto; }
+  .login input { width: 100%; margin: 10px 0; }
+  .login button { width: 100%; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Panini Adviser — Tester Mailer</h1>
+    <div class="sub">panini.live beta tester emails</div>
+  </div>
+  <div class="row">
+    <span id="env" class="sub"></span>
+    <button class="secondary hidden" id="logout">Log out</button>
+  </div>
+</header>
+
+<main>
+  <div class="card login" id="login-view">
+    <div class="sub">Admin login</div>
+    <input type="password" id="password" placeholder="Admin password" autocomplete="current-password">
+    <button id="login-btn">Log in</button>
+    <div id="login-status" class="sub" style="margin-top:10px;"></div>
+  </div>
+
+  <div id="mailer-view" class="hidden">
+    <div class="card">
+      <div class="row">
+        <label>Show <select id="filter">
+          <option value="new" selected>New testers</option>
+          <option value="invited">Invited</option>
+          <option value="testing">Testing</option>
+          <option value="rejected">Rejected</option>
+          <option value="all">All testers</option>
+        </select></label>
+        <button class="secondary" id="refresh">Refresh</button>
+        <button class="secondary" id="export">Export CSV</button>
+        <span id="count" class="sub"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>#</th><th>Email</th><th>Status</th><th>Applied</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4" class="sub">Loading...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="meta">
+        Sends the Google Play invite to the testers in the list above.<br>
+        Google Play link: <code id="playlink"></code><br>
+        <span id="optin"></span>
+        From: <code id="fromaddr"></code>
+      </div>
+      <div class="row" style="margin-top: 12px;">
+        <button class="danger" id="send">Send invite emails</button>
+        <label><input type="checkbox" id="dry"> Dry run (no email sent)</label>
+        <span id="status"></span>
+      </div>
+      <pre id="log"></pre>
+    </div>
+  </div>
+</main>
+
+<script>
+// panini.live is served by GitHub Pages, which cannot run server code. The page
+// there calls the site worker on its Freebuff address. On that address the
+// page uses the same origin.
+const IS_STATIC_MIRROR = /(^|\.)github\.io$/i.test(location.hostname) || location.hostname === 'panini.live' || location.hostname === 'www.panini.live';
+const WORKER_BASE = IS_STATIC_MIRROR ? 'https://panini-live-3onrnr.freebuff.site' : '';
+const TOKEN_KEY = 'panini_admin_token';
+let testers = [];
+let config = {};
+const $ = (id) => document.getElementById(id);
+
+function getToken() {
+  try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+}
+function setToken(t) {
+  try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+}
+function api(path, options) {
+  const opts = Object.assign({}, options || {});
+  const headers = Object.assign({}, opts.headers || {});
+  const token = getToken();
+  if (token) headers.Authorization = 'Bearer ' + token;
+  opts.headers = headers;
+  return fetch(WORKER_BASE + path, opts);
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function show(which) {
+  $('login-view').classList.toggle('hidden', which !== 'login');
+  $('mailer-view').classList.toggle('hidden', which !== 'mailer');
+  $('logout').classList.toggle('hidden', which !== 'mailer');
+}
+
+function showConfig() {
+  const parts = [];
+  parts.push(config.storageConfigured ? '<span class="ok">Tester storage set</span>' : '<span class="warn">SUPABASE_SERVICE_ROLE_KEY missing</span>');
+  parts.push(config.resendConfigured ? '<span class="ok">Resend key set</span>' : '<span class="warn">RESEND_API_KEY missing — sending is off</span>');
+  parts.push(config.optinUrl ? 'opt-in link set' : 'no opt-in link');
+  $('env').innerHTML = parts.join(' · ');
+  $('playlink').textContent = config.playUrl || '';
+  $('optin').innerHTML = config.optinUrl ? 'Opt-in link: <code>' + esc(config.optinUrl) + '</code><br>' : '';
+  $('fromaddr').textContent = config.from || '';
+  $('send').disabled = !config.resendConfigured || !config.storageConfigured;
+}
+
+async function checkSession() {
+  try {
+    const res = await api('/api/admin/session');
+    const data = await res.json();
+    config = data;
+    showConfig();
+    if (!data.adminConfigured) {
+      show('login');
+      $('login-status').textContent = 'Admin login is not set up yet. Add the ADMIN_PASSWORD secret in Sites.';
+      $('login-btn').disabled = true;
+      return;
+    }
+    if (data.loggedIn) {
+      show('mailer');
+      loadTesters();
+    } else {
+      setToken('');
+      show('login');
+      $('password').focus();
+    }
+  } catch (e) {
+    $('login-status').textContent = 'Could not reach the server.';
+  }
+}
+
+$('login-btn').addEventListener('click', login);
+$('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+
+async function login() {
+  const password = $('password').value;
+  if (!password) return;
+  $('login-btn').disabled = true;
+  $('login-status').textContent = '';
+  try {
+    const res = await api('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.message || 'Login failed.');
+    if (data.token) setToken(data.token);
+    $('password').value = '';
+    await checkSession();
+  } catch (e) {
+    $('login-status').textContent = e.message;
+    $('login-status').className = 'err';
+  } finally {
+    $('login-btn').disabled = false;
+  }
+}
+
+$('logout').addEventListener('click', async () => {
+  try { await api('/api/admin/logout', { method: 'POST' }); } catch (e) {}
+  setToken('');
+  testers = [];
+  show('login');
+});
+
+async function loadTesters() {
+  const status = $('filter').value;
+  $('rows').innerHTML = '<tr><td colspan="4" class="sub">Loading...</td></tr>';
+  try {
+    const res = await api('/api/admin/testers?status=' + encodeURIComponent(status));
+    const data = await res.json();
+    if (res.status === 401) { setToken(''); show('login'); return; }
+    if (!res.ok || !data.ok) throw new Error(data.message || 'Failed to load.');
+    testers = data.testers || [];
+    $('count').textContent = testers.length + ' tester(s)';
+    if (testers.length === 0) {
+      $('rows').innerHTML = '<tr><td colspan="4" class="sub">No testers in this list.</td></tr>';
+      return;
+    }
+    $('rows').innerHTML = testers.map((t, i) =>
+      '<tr><td>' + (i + 1) + '</td><td>' + esc(t.email) + '</td><td><span class="pill ' + esc(t.status) + '">' + esc(t.status) + '</span></td><td class="sub">' + esc(new Date(t.created_at).toLocaleString()) + '</td></tr>'
+    ).join('');
+  } catch (e) {
+    $('rows').innerHTML = '<tr><td colspan="4" class="err">' + esc(e.message) + '</td></tr>';
+  }
+}
+
+$('refresh').addEventListener('click', loadTesters);
+$('filter').addEventListener('change', loadTesters);
+
+$('export').addEventListener('click', async () => {
+  const status = $('filter').value;
+  try {
+    const res = await api('/api/admin/export?status=' + encodeURIComponent(status));
+    if (res.status === 401) { setToken(''); show('login'); return; }
+    if (!res.ok) throw new Error('Export failed.');
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'panini-testers-' + status + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch (e) {
+    alert(e.message);
+  }
+});
+
+$('send').addEventListener('click', async () => {
+  if (testers.length === 0) return;
+  const dry = $('dry').checked;
+  const msg = dry
+    ? 'Dry run: preview ' + testers.length + ' tester(s)?'
+    : 'Send ' + testers.length + ' invite email(s) to the list above? Testers who get an email will be marked invited.';
+  if (!confirm(msg)) return;
+  const btn = $('send');
+  btn.disabled = true;
+  $('log').style.display = 'block';
+  $('log').textContent = '';
+  let sent = 0;
+  let failed = 0;
+  for (let i = 0; i < testers.length; i++) {
+    const t = testers[i];
+    $('status').textContent = 'Sending ' + (i + 1) + ' of ' + testers.length + '...';
+    $('status').className = 'warn';
+    if (dry) {
+      $('log').textContent += 'would send  ' + t.email + '\n';
+      sent += 1;
+      continue;
+    }
+    try {
+      const res = await api('/api/admin/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: t.email })
+      });
+      const data = await res.json();
+      if (res.status === 401) { setToken(''); show('login'); return; }
+      if (!res.ok || !data.ok) throw new Error(data.message || data.error || 'Send failed.');
+      $('log').textContent += 'sent   ' + t.email + (data.warning ? '  (' + data.warning + ')' : '') + '\n';
+      sent += 1;
+    } catch (e) {
+      $('log').textContent += 'failed ' + t.email + '  ' + e.message + '\n';
+      failed += 1;
+    }
+    await new Promise((r) => setTimeout(r, 600));
+  }
+  $('status').textContent = dry
+    ? 'Dry run done. No email sent.'
+    : 'Done. Sent ' + sent + ', failed ' + failed + '.';
+  $('status').className = failed > 0 ? 'err' : 'ok';
+  btn.disabled = false;
+  if (!dry) loadTesters();
+});
+
+checkSession();
+</script>
+</body>
+</html>
